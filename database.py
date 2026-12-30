@@ -5,6 +5,7 @@ import mysql.connector
 from mysql.connector.constants import ClientFlag
 
 DATABASE = "placement_db"
+READER = "placement_reader"
 MAX_ROWS = 50
 
 # The AI reads this to know the tables.
@@ -22,10 +23,11 @@ offers(offer_id, student_id, company_id, role, package_lpa, offer_date)
 
 
 def connect():
+    """Connect as the read-only user, never as root."""
     return mysql.connector.connect(
         host="localhost",
-        user=os.getenv("MYSQL_USER", "root"),
-        password=os.getenv("MYSQL_PASSWORD"),
+        user=READER,
+        password=os.getenv("READER_PASSWORD"),
         database=DATABASE,
         # Run one statement at a time, so nothing can hide behind a SELECT.
         client_flags=[-ClientFlag.MULTI_STATEMENTS],

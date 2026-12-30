@@ -1,4 +1,4 @@
-"""Create the placement_db database and fill it with made-up data.
+"""Create the placement_db database, fill it with made-up data and add a read-only user.
 
 Run: python create_database.py
 Running it again deletes placement_db and makes the same data again.
@@ -10,7 +10,8 @@ from datetime import date, timedelta
 import mysql.connector
 from dotenv import load_dotenv
 
-DATABASE = "placement_db"
+from database import DATABASE, READER
+
 STUDENTS_PER_BRANCH = {"CSE": 60, "ISE": 50, "AIDS": 50, "ECE": 45, "ME": 30, "CV": 25}
 
 FIRST_NAMES = [
@@ -117,8 +118,9 @@ def make_offers(students):
 
 def main():
     load_dotenv()
-    if not os.getenv("MYSQL_PASSWORD"):
-        raise SystemExit("MYSQL_PASSWORD is missing. Add it to the .env file.")
+    for name in ("MYSQL_PASSWORD", "READER_PASSWORD"):
+        if not os.getenv(name):
+            raise SystemExit(f"{name} is missing. Add it to the .env file.")
 
     random.seed(7)  # The same data every time
     students = make_students()
@@ -145,6 +147,11 @@ def main():
     cursor.executemany("INSERT INTO offers VALUES (%s, %s, %s, %s, %s, %s)", offers)
     connection.commit()
 
+    # The AI uses this user. It can read placement_db and nothing else.
+    cursor.execute(f"DROP USER IF EXISTS '{READER}'@'localhost'")
+    cursor.execute(f"CREATE USER '{READER}'@'localhost' IDENTIFIED BY %s", (os.getenv("READER_PASSWORD"),))
+    cursor.execute(f"GRANT SELECT ON {DATABASE}.* TO '{READER}'@'localhost'")
+
     print(f"Created {DATABASE}: {len(students)} students, {len(companies)} companies, {len(offers)} offers.\n")
     cursor.execute(
         """SELECT s.branch, COUNT(DISTINCT s.student_id), COUNT(DISTINCT o.student_id), MAX(o.package_lpa)
@@ -155,6 +162,7 @@ def main():
     for branch, total, placed, highest in cursor:
         print(f"{branch:<8}{total:<10}{placed:<8}{highest}")
     connection.close()
+    print(f"\nCreated the read-only user {READER}.")
 
 
 if __name__ == "__main__":

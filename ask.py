@@ -72,7 +72,7 @@ def show_table(columns, rows, more):
 
 def main():
     load_dotenv()
-    for name in ("MYSQL_PASSWORD", "GROQ_API_KEY"):
+    for name in ("READER_PASSWORD", "GROQ_API_KEY"):
         if not os.getenv(name):
             raise SystemExit(f"{name} is missing. Add it to the .env file.")
     try:
