@@ -5,7 +5,7 @@ Ask a question about college placements in English. The agent writes the SQL, ru
 All students, companies and offers are made up. No real data is used.
 
 - [x] Database with made-up placement data
-- [ ] English question to SQL
+- [x] English question to SQL
 - [ ] Read-only safety checks
 - [ ] LangGraph agent that corrects its own SQL
 - [ ] Website with tables and charts
