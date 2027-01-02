@@ -1,0 +1,17 @@
+[theme]
+base = "light"
+primaryColor = "#0f766e"
+backgroundColor = "#ffffff"
+secondaryBackgroundColor = "#eef5f4"
+textColor = "#16302d"
+
+[browser]
+gatherUsageStats = false
+
+[client]
+toolbarMode = "minimal"
+
+[server]
+# Open only on this computer, so others on the same Wi-Fi cannot use it.
+address = "localhost"
+showEmailPrompt = false

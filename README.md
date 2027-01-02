@@ -8,5 +8,5 @@ All students, companies and offers are made up. No real data is used.
 - [x] English question to SQL
 - [x] Read-only safety checks
 - [x] LangGraph agent that corrects its own SQL
-- [ ] Website with tables and charts
+- [x] Website with tables and charts
 - [ ] Test with questions
